@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}EMDTS — Explainable Multimodal Digital Trust System{% endblock %}
+{% block content %}
+<h1>Explainable Multimodal Digital Trust System</h1>
+<p class="lede">Give it a URL, an email, a document, an audio file — any combination. It finds what's suspicious across all of them at once, explains why, and scores how much to trust it.</p>
+
+<div class="card">
+  <h2 style="margin-top:0">Analyze something</h2>
+  <p style="color:var(--text-mute); font-size:0.9rem; margin-bottom:16px;">One input can carry more than one thing worth checking — a link inside an email's text, an attachment on it, audio embedded in a document. All of it gets found and analyzed together.</p>
+  <a class="btn" href="{{ url_for('analyze_page') }}">Start an analysis</a>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Review queue</h2>
+  <p style="color:var(--text-mute); font-size:0.9rem; margin-bottom:16px;">Confirm the correct label for cases the models analyzed. Verified labels feed directly into retraining.</p>
+  <a class="btn btn-secondary" href="{{ url_for('review_list_page') }}">Open review queue</a>
+</div>
+{% endblock %}

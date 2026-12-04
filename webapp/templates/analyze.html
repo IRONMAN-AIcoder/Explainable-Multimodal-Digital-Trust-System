@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Analyze — EMDTS{% endblock %}
+{% block content %}
+<h1>Analyze</h1>
+<p class="lede">Paste a URL, an email, HTML — or upload a file. Add as many as you have; each one is read and routed to the right model automatically, and anything embedded inside one (a link in an email's text, an attachment, audio inside a document) is found the same way.</p>
+
+{% if errors %}
+<div class="errors">
+  {% for e in errors %}<p>{{ e }}</p>{% endfor %}
+</div>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data" id="analyze-form">
+  <div id="input-list"></div>
+
+  <div class="add-row">
+    <button type="button" class="btn-add" data-add="text">+ Paste something</button>
+    <button type="button" class="btn-add" data-add="file">+ Upload a file</button>
+  </div>
+
+  <p class="filetypes">Files: .html, .pdf, .docx, .xlsx, .doc, .xls, .wav, .mp3, .flac, .m4a, .ogg, .aac</p>
+
+  <button type="submit" class="btn-submit">Analyze</button>
+</form>
+
+<template id="text-input-template">
+  <div class="input-row">
+    <textarea name="text_input" placeholder="Paste a URL, an email's contents, or HTML markup — its kind is detected automatically"></textarea>
+    <button type="button" class="btn-remove" aria-label="Remove">&times;</button>
+  </div>
+</template>
+
+<template id="file-input-template">
+  <div class="input-row">
+    <input type="file" name="file_input">
+    <button type="button" class="btn-remove" aria-label="Remove">&times;</button>
+  </div>
+</template>
+
+<script>
+const inputList = document.getElementById('input-list');
+
+function addInputRow(kind) {
+  const template = document.getElementById(kind + '-input-template');
+  const clone = template.content.cloneNode(true);
+  clone.querySelector('.btn-remove').addEventListener('click', function () {
+    this.closest('.input-row').remove();
+  });
+  inputList.appendChild(clone);
+}
+
+document.querySelectorAll('[data-add]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    addInputRow(btn.dataset.add);
+  });
+});
+
+// Start with one of each, ready to fill in.
+addInputRow('text');
+addInputRow('file');
+</script>
+{% endblock %}

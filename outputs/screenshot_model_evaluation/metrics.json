@@ -1,0 +1,44 @@
+{
+  "accuracy": 0.9457013574660633,
+  "precision": 0.8687782805429864,
+  "recall": 0.8170212765957446,
+  "f1_score": 0.8421052631578947,
+  "roc_auc": 0.9650486572927433,
+  "classification_report": {
+    "0": {
+      "precision": 0.9610859728506788,
+      "recall": 0.9734188817598534,
+      "f1-score": 0.9672131147540983,
+      "support": 1091.0
+    },
+    "1": {
+      "precision": 0.8687782805429864,
+      "recall": 0.8170212765957446,
+      "f1-score": 0.8421052631578947,
+      "support": 235.0
+    },
+    "accuracy": 0.9457013574660633,
+    "macro avg": {
+      "precision": 0.9149321266968327,
+      "recall": 0.895220079177799,
+      "f1-score": 0.9046591889559965,
+      "support": 1326.0
+    },
+    "weighted avg": {
+      "precision": 0.9447267664462234,
+      "recall": 0.9457013574660633,
+      "f1-score": 0.9450409087773955,
+      "support": 1326.0
+    }
+  },
+  "inference_time_seconds_total": 81.95254302024841,
+  "inference_time_ms_per_sample": 61.8043310861602,
+  "test_set_size": 1326,
+  "class_names": [
+    "legitimate",
+    "phishing"
+  ],
+  "training_time_seconds": 2137.660530567169,
+  "epochs_run_phase1_head": 14,
+  "epochs_run_phase2_fine_tune": 6
+}

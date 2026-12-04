@@ -1,0 +1,238 @@
+{
+  "results": {
+    "Nazario": {
+      "accuracy": 0.5693290734824281,
+      "precision": 1.0,
+      "recall": 0.5693290734824281,
+      "f1_score": 0.7255700325732899,
+      "roc_auc": NaN,
+      "classification_report": {
+        "0": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 0.5693290734824281,
+          "f1-score": 0.7255700325732899,
+          "support": 1565.0
+        },
+        "accuracy": 0.5693290734824281,
+        "macro avg": {
+          "precision": 0.5,
+          "recall": 0.28466453674121406,
+          "f1-score": 0.36278501628664495,
+          "support": 1565.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 0.5693290734824281,
+          "f1-score": 0.7255700325732899,
+          "support": 1565.0
+        }
+      },
+      "dataset_size": 1565,
+      "label_distribution": {
+        "Phishing": 1565
+      }
+    },
+    "Nazario_5": {
+      "accuracy": 0.7562805872756934,
+      "precision": 0.9242738589211619,
+      "recall": 0.5693290734824281,
+      "f1_score": 0.7046263345195729,
+      "roc_auc": 0.8945848775292865,
+      "classification_report": {
+        "0": {
+          "precision": 0.6792003807710614,
+          "recall": 0.9513333333333334,
+          "f1-score": 0.7925576228825326,
+          "support": 1500.0
+        },
+        "1": {
+          "precision": 0.9242738589211619,
+          "recall": 0.5693290734824281,
+          "f1-score": 0.7046263345195729,
+          "support": 1565.0
+        },
+        "accuracy": 0.7562805872756934,
+        "macro avg": {
+          "precision": 0.8017371198461116,
+          "recall": 0.7603312034078807,
+          "f1-score": 0.7485919787010528,
+          "support": 3065.0
+        },
+        "weighted avg": {
+          "precision": 0.8043357782604275,
+          "recall": 0.7562805872756934,
+          "f1-score": 0.7476595914671877,
+          "support": 3065.0
+        }
+      },
+      "dataset_size": 3065,
+      "label_distribution": {
+        "Phishing": 1565,
+        "Legitimate": 1500
+      }
+    },
+    "Ling": {
+      "accuracy": 0.8146204966771599,
+      "precision": 0.4602649006622517,
+      "recall": 0.9104803493449781,
+      "f1_score": 0.6114369501466276,
+      "roc_auc": 0.9356709085915802,
+      "classification_report": {
+        "0": {
+          "precision": 0.9790066564260113,
+          "recall": 0.7963348604748022,
+          "f1-score": 0.8782728525493799,
+          "support": 2401.0
+        },
+        "1": {
+          "precision": 0.4602649006622517,
+          "recall": 0.9104803493449781,
+          "f1-score": 0.6114369501466276,
+          "support": 458.0
+        },
+        "accuracy": 0.8146204966771599,
+        "macro avg": {
+          "precision": 0.7196357785441314,
+          "recall": 0.8534076049098902,
+          "f1-score": 0.7448549013480037,
+          "support": 2859.0
+        },
+        "weighted avg": {
+          "precision": 0.8959063681644505,
+          "recall": 0.8146204966771599,
+          "f1-score": 0.8355268423008803,
+          "support": 2859.0
+        }
+      },
+      "dataset_size": 2859,
+      "label_distribution": {
+        "Legitimate": 2401,
+        "Phishing": 458
+      }
+    },
+    "TREC_05": {
+      "accuracy": 0.9367143633399746,
+      "precision": 0.9333036112349532,
+      "recall": 0.9128728414442701,
+      "f1_score": 0.9229751774613112,
+      "roc_auc": 0.9788040581449184,
+      "classification_report": {
+        "0": {
+          "precision": 0.9390482001220256,
+          "recall": 0.9536526426668319,
+          "f1-score": 0.9462940760552123,
+          "support": 32278.0
+        },
+        "1": {
+          "precision": 0.9333036112349532,
+          "recall": 0.9128728414442701,
+          "f1-score": 0.9229751774613112,
+          "support": 22932.0
+        },
+        "accuracy": 0.9367143633399746,
+        "macro avg": {
+          "precision": 0.9361759056784894,
+          "recall": 0.933262742055551,
+          "f1-score": 0.9346346267582617,
+          "support": 55210.0
+        },
+        "weighted avg": {
+          "precision": 0.9366621303455658,
+          "recall": 0.9367143633399746,
+          "f1-score": 0.9366083491478524,
+          "support": 55210.0
+        }
+      },
+      "dataset_size": 55210,
+      "label_distribution": {
+        "Legitimate": 32278,
+        "Phishing": 22932
+      }
+    },
+    "TREC_06": {
+      "accuracy": 0.8841411305090954,
+      "precision": 0.6890254926776351,
+      "recall": 0.955377287540737,
+      "f1_score": 0.8006302521008404,
+      "roc_auc": 0.9758448235674004,
+      "classification_report": {
+        "0": {
+          "precision": 0.9835959819371487,
+          "recall": 0.8612119745017348,
+          "f1-score": 0.9183445190156599,
+          "support": 12393.0
+        },
+        "1": {
+          "precision": 0.6890254926776351,
+          "recall": 0.955377287540737,
+          "f1-score": 0.8006302521008404,
+          "support": 3989.0
+        },
+        "accuracy": 0.8841411305090954,
+        "macro avg": {
+          "precision": 0.8363107373073919,
+          "recall": 0.9082946310212359,
+          "f1-score": 0.8594873855582501,
+          "support": 16382.0
+        },
+        "weighted avg": {
+          "precision": 0.9118683734854212,
+          "recall": 0.8841411305090954,
+          "f1-score": 0.8896812171768603,
+          "support": 16382.0
+        }
+      },
+      "dataset_size": 16382,
+      "label_distribution": {
+        "Legitimate": 12393,
+        "Phishing": 3989
+      }
+    },
+    "TREC_07": {
+      "accuracy": 0.9122718901724427,
+      "precision": 0.91879602293936,
+      "recall": 0.9209837069288072,
+      "f1_score": 0.9198885642454304,
+      "roc_auc": 0.9626428061091431,
+      "classification_report": {
+        "0": {
+          "precision": 0.9043560606060606,
+          "recall": 0.9017571229164956,
+          "f1-score": 0.9030547218681906,
+          "support": 24358.0
+        },
+        "1": {
+          "precision": 0.91879602293936,
+          "recall": 0.9209837069288072,
+          "f1-score": 0.9198885642454304,
+          "support": 29399.0
+        },
+        "accuracy": 0.9122718901724427,
+        "macro avg": {
+          "precision": 0.9115760417727103,
+          "recall": 0.9113704149226514,
+          "f1-score": 0.9114716430568105,
+          "support": 53757.0
+        },
+        "weighted avg": {
+          "precision": 0.9122530870888753,
+          "recall": 0.9122718901724427,
+          "f1-score": 0.9122609300280297,
+          "support": 53757.0
+        }
+      },
+      "dataset_size": 53757,
+      "label_distribution": {
+        "Phishing": 29399,
+        "Legitimate": 24358
+      }
+    }
+  },
+  "errors": {}
+}

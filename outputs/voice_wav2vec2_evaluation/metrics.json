@@ -1,0 +1,41 @@
+{
+  "accuracy": 0.989330171902786,
+  "precision": 0.9893503727369543,
+  "recall": 0.991462113127001,
+  "f1_score": 0.990405117270789,
+  "roc_auc": 0.9993098541444326,
+  "classification_report": {
+    "0": {
+      "precision": 0.9893048128342246,
+      "recall": 0.9866666666666667,
+      "f1-score": 0.9879839786381842,
+      "support": 750.0
+    },
+    "1": {
+      "precision": 0.9893503727369543,
+      "recall": 0.991462113127001,
+      "f1-score": 0.990405117270789,
+      "support": 937.0
+    },
+    "accuracy": 0.989330171902786,
+    "macro avg": {
+      "precision": 0.9893275927855893,
+      "recall": 0.9890643898968339,
+      "f1-score": 0.9891945479544866,
+      "support": 1687.0
+    },
+    "weighted avg": {
+      "precision": 0.9893301178898605,
+      "recall": 0.989330171902786,
+      "f1-score": 0.9893287367287299,
+      "support": 1687.0
+    }
+  },
+  "test_set_size": 1687,
+  "class_names": [
+    "Real",
+    "Fake"
+  ],
+  "training_time_seconds": 34.77156615257263,
+  "epochs_run": 40
+}

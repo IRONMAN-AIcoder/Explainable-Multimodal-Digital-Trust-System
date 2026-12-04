@@ -1,0 +1,25 @@
+{
+  "feature_columns": [
+    "entropy",
+    "url_length",
+    "num_www",
+    "digit_ratio_url",
+    "num_subdomains",
+    "hostname_length",
+    "num_dots",
+    "num_hyphens",
+    "digit_ratio_hostname",
+    "prefix_suffix",
+    "num_question_marks",
+    "num_equal_signs",
+    "domain_age",
+    "dns_resolvable",
+    "num_ip_addresses",
+    "ttl",
+    "num_name_servers"
+  ],
+  "label_classes": [
+    "legitimate",
+    "phishing"
+  ]
+}

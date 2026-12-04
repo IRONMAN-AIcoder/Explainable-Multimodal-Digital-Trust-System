@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Case {{ case.case_id }} — EMDTS{% endblock %}
+{% block content %}
+<p class="mono" style="color:var(--text-mute); font-size:0.85rem; margin-bottom:4px;">CASE #{{ case.case_id }}</p>
+<div class="verdict {{ 'risky' if case.overall_verdict == 'Risk' else 'safe' }}">{{ case.overall_verdict }}</div>
+<p class="trust-score">{% if case.overall_trust_score is not none %}trust score {{ "%.1f"|format(case.overall_trust_score) }} / 100{% else %}trust score unavailable for this case{% endif %}</p>
+
+{% for modality, entries in modality_groups.items() %}
+<div class="card">
+  <h2 style="margin-top:0">{{ modality_display_names.get(modality, modality) }}{% if entries|length > 1 %} ({{ entries|length }}){% endif %}</h2>
+  {% for entry in entries %}
+    <div class="modality-block">
+      <div class="modality-row">
+        <span class="modality-name">
+          {% if entry.prediction %}<span class="mono {{ 'pred-risky' if entry.prediction in ('Phishing','Malicious','Fake') else 'pred-safe' }}">{{ entry.prediction }} · {{ "%.1f"|format(entry.confidence * 100) }}%</span>{% endif %}
+        </span>
+        {% if entry.case_id != case.case_id %}
+          <a href="{{ url_for('results_page', case_id=entry.case_id) }}" class="mono" style="color:var(--text-mute); text-decoration:none; font-size:0.78rem;">case #{{ entry.case_id }} →</a>
+        {% endif %}
+      </div>
+      {% if entry.input %}
+        <p class="input-detail mono">{{ entry.input }}</p>
+      {% endif %}
+      {% if entry.explanation %}
+        <p class="modality-explanation">{{ entry.explanation }}</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endfor %}
+
+<div class="card">
+  <h2 style="margin-top:0">Explanation</h2>
+  {% if final_explanation %}
+    <div class="explanation">{{ final_explanation }}</div>
+  {% else %}
+    <p class="empty-state">No explanation was generated for this case — the LLM Explanation Engine wasn't available when this ran (GEMINI_API_KEY not set).</p>
+  {% endif %}
+</div>
+
+<a class="btn btn-secondary" href="{{ url_for('review_detail_page', case_id=case.case_id) }}">Review this case</a>
+{% endblock %}

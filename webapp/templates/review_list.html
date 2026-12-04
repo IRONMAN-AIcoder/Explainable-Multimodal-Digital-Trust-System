@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Review queue — EMDTS{% endblock %}
+{% block content %}
+<h1>Review queue</h1>
+<p class="lede">Confirm the correct label for each modality in a case. A verified label counts toward that modality's retraining threshold.</p>
+
+{% if cases %}
+<div class="card">
+  <table>
+    <thead>
+      <tr><th>Case</th><th>Modalities</th><th>Verdict</th><th>Trust</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for case in cases %}
+      <tr>
+        <td class="mono">#{{ case.case_id }}</td>
+        <td>{% for m in case.modalities %}<span class="pill">{{ modality_display_names.get(m, m) }}</span>{% endfor %}</td>
+        <td>{{ case.overall_verdict }}</td>
+        <td class="mono">{{ "%.1f"|format(case.overall_trust_score) if case.overall_trust_score is not none else "—" }}</td>
+        <td><a href="{{ url_for('review_detail_page', case_id=case.case_id) }}">Review →</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="empty-state">No cases recorded yet. Run an analysis first.</p>
+{% endif %}
+{% endblock %}

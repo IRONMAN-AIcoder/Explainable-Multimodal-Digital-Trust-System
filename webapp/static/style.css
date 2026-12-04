@@ -1,0 +1,461 @@
+/* Token system:
+   bg:        #12151A  (near-black, cool)
+   surface:   #1B1F27  (panels/cards)
+   surface-2: #232833  (nested panels, inputs)
+   border:    #2C323F
+   text:      #E7E9ED
+   text-mute: #8B93A3
+   safe:      #3DDC84  (trustworthy)
+   risky:     #FF6B5E  (malicious/phishing/fake) — distinct from Anthropic's terracotta
+   accent:    #5B8CFF  (interactive/neutral)
+   Body: Inter. Scores, confidences, technical labels: JetBrains Mono. */
+
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #12151A;
+  --surface: #1B1F27;
+  --surface-2: #232833;
+  --border: #2C323F;
+  --text: #E7E9ED;
+  --text-mute: #8B93A3;
+  --safe: #3DDC84;
+  --risky: #FF6B5E;
+  --accent: #5B8CFF;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(91,140,255,0.05), transparent);
+}
+
+.brand {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand::before {
+  content: "◆ ";
+  color: var(--accent);
+}
+
+.site-header nav a {
+  color: var(--text-mute);
+  text-decoration: none;
+  margin-left: 28px;
+  font-size: 0.92rem;
+  transition: color 0.15s;
+}
+
+.site-header nav a:hover {
+  color: var(--text);
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 32px 0 12px;
+}
+
+p.lede {
+  color: var(--text-mute);
+  margin: 0 0 32px;
+  max-width: 60ch;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px 20px 20px;
+  margin: 0 0 20px;
+}
+
+legend {
+  padding: 0 8px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-mute);
+  margin: 14px 0 6px;
+}
+
+label:first-of-type {
+  margin-top: 0;
+}
+
+input[type="text"],
+input[type="url"],
+textarea,
+select {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+input[type="file"] {
+  color: var(--text-mute);
+  font-size: 0.85rem;
+}
+
+.or-divider {
+  color: var(--text-mute);
+  font-size: 0.78rem;
+  margin: 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+button, .btn {
+  background: var(--accent);
+  color: #0A0E14;
+  border: none;
+  border-radius: 4px;
+  padding: 11px 22px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+button:hover, .btn:hover {
+  opacity: 0.88;
+}
+
+button:active, .btn:active {
+  transform: scale(0.98);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.errors {
+  border: 1px solid var(--risky);
+  background: rgba(255, 107, 94, 0.08);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 0.88rem;
+}
+
+.errors p { margin: 4px 0; }
+
+.verdict {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.verdict.safe { color: var(--safe); }
+.verdict.risky { color: var(--risky); }
+
+.trust-score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  color: var(--text-mute);
+}
+
+.modality-block {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.modality-block:last-child { border-bottom: none; }
+
+.modality-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.input-detail {
+  color: var(--text-mute);
+  font-size: 0.82rem;
+  margin: 6px 0 0;
+  word-break: break-all;
+}
+
+.progress-track {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  height: 8px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 100px;
+  transition: width 0.2s;
+}
+
+.progress-fill.ready {
+  background: var(--safe);
+}
+
+.ready-pill {
+  display: inline-block;
+  background: rgba(61, 220, 132, 0.12);
+  color: var(--safe);
+  border: 1px solid var(--safe);
+  border-radius: 100px;
+  padding: 1px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-left: 8px;
+}
+
+.command-block {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--text);
+  overflow-x: auto;
+  margin: 0;
+}
+
+.linked-case {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.linked-case:last-child { border-bottom: none; }
+
+.linked-case:first-child { padding-top: 0; }
+
+.verdict-inline {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.verdict-inline.safe { color: var(--safe); }
+.verdict-inline.risky { color: var(--risky); }
+
+.modality-explanation {
+  color: var(--text);
+  font-size: 0.88rem;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.modality-name {
+  font-weight: 500;
+}
+
+.modality-pred {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+}
+
+.pred-safe { color: var(--safe); }
+.pred-risky { color: var(--risky); }
+
+.explanation {
+  color: var(--text);
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+th {
+  color: var(--text-mute);
+  font-weight: 500;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+td a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 100px;
+  font-size: 0.76rem;
+  font-family: 'JetBrains Mono', monospace;
+  border: 1px solid var(--border);
+  color: var(--text-mute);
+  margin-right: 4px;
+}
+
+.empty-state {
+  color: var(--text-mute);
+  font-size: 0.92rem;
+  padding: 24px 0;
+}
+
+/* --- Unified analyze form --- */
+
+#input-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.input-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.input-row textarea {
+  flex: 1;
+  min-height: 76px;
+  background: var(--surface-2);
+  margin: 0;
+}
+
+.input-row input[type="file"] {
+  flex: 1;
+  padding: 8px 0;
+}
+
+.btn-remove {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-mute);
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 4px;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.btn-remove:hover {
+  color: var(--risky);
+  border-color: var(--risky);
+  opacity: 1;
+}
+
+.add-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.btn-add {
+  background: transparent;
+  border: 1px dashed var(--border);
+  color: var(--text-mute);
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 0.86rem;
+  cursor: pointer;
+  flex: 1;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-add:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.filetypes {
+  color: var(--text-mute);
+  font-size: 0.78rem;
+  font-family: 'JetBrains Mono', monospace;
+  margin: 0 0 28px;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Review case {{ case.case_id }} — EMDTS{% endblock %}
+{% block content %}
+<p class="mono" style="color:var(--text-mute); font-size:0.85rem; margin-bottom:4px;">CASE #{{ case.case_id }}</p>
+<h1>Confirm the correct label</h1>
+<p class="lede">Pick what each modality's actual label should have been{% if linked_cases %} — including anything found inside this input, listed separately below{% endif %}. Leave a modality blank to skip it.</p>
+
+<form method="POST">
+  <div class="card">
+    <label for="reviewer_name">Your name</label>
+    <input type="text" id="reviewer_name" name="reviewer_name" placeholder="e.g. your name or initials">
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Primary analysis</h2>
+    {% for modality in case.modalities %}
+      {% set breakdown = case.trust_score_json.modality_breakdown.get(modality) if case.trust_score_json else None %}
+      <div class="modality-block">
+        <div class="modality-row">
+          <span class="modality-name">{{ modality_display_names.get(modality, modality) }}</span>
+          {% if breakdown %}
+            <span class="modality-pred mono">{{ breakdown.prediction }} · {{ "%.1f"|format(breakdown.confidence * 100) }}%</span>
+          {% endif %}
+        </div>
+        {% if case.input_descriptions.get(modality) %}
+          <p class="input-detail mono">{{ case.input_descriptions[modality] }}</p>
+        {% endif %}
+        <label for="label_{{ case.case_id }}_{{ modality }}" style="margin-top:10px;">Correct label</label>
+        <select id="label_{{ case.case_id }}_{{ modality }}" name="label_{{ case.case_id }}_{{ modality }}">
+          <option value="">— skip —</option>
+          {% for option in label_options.get(modality, []) %}
+          <option value="{{ option }}">{{ option }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if linked_cases %}
+  <div class="card">
+    <h2 style="margin-top:0">Also found inside this input</h2>
+    <p style="color:var(--text-mute); font-size:0.85rem; margin:-4px 0 14px;">Each one is its own case — review and label it separately here, without needing to visit its own page.</p>
+    {% for linked in linked_cases %}
+      <div class="linked-case">
+        <p class="mono" style="color:var(--text-mute); font-size:0.8rem; margin:0 0 8px;">case #{{ linked.case_id }}</p>
+        {% for modality in linked.modalities %}
+          {% set breakdown = linked.trust_score_json.modality_breakdown.get(modality) if linked.trust_score_json else None %}
+          <div class="modality-block">
+            <div class="modality-row">
+              <span class="modality-name">{{ modality_display_names.get(modality, modality) }}</span>
+              {% if breakdown %}
+                <span class="modality-pred mono">{{ breakdown.prediction }} · {{ "%.1f"|format(breakdown.confidence * 100) }}%</span>
+              {% endif %}
+            </div>
+            {% if linked.input_descriptions.get(modality) %}
+              <p class="input-detail mono">{{ linked.input_descriptions[modality] }}</p>
+            {% endif %}
+            <label for="label_{{ linked.case_id }}_{{ modality }}" style="margin-top:10px;">Correct label</label>
+            <select id="label_{{ linked.case_id }}_{{ modality }}" name="label_{{ linked.case_id }}_{{ modality }}">
+              <option value="">— skip —</option>
+              {% for option in label_options.get(modality, []) %}
+              <option value="{{ option }}">{{ option }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <button type="submit">Submit review</button>
+  <a class="btn btn-secondary" href="{{ url_for('review_list_page') }}">Cancel</a>
+</form>
+{% endblock %}

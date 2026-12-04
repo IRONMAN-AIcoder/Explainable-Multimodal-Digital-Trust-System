@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Retraining status — EMDTS{% endblock %}
+{% block content %}
+<h1>Retraining status</h1>
+<p class="lede">How much verified feedback each modality has accumulated toward its retraining threshold. This is read-only — crossing the threshold doesn't trigger anything automatically; it's a signal for you to act on.</p>
+
+{% for status in statuses %}
+  {% set pct = (status.verified_feedback_count_since_last_trigger / status.threshold * 100) if status.threshold else 0 %}
+  {% set pct_clamped = [pct, 100] | min %}
+  <div class="card">
+    <div class="modality-row">
+      <span class="modality-name">{{ modality_display_names.get(status.modality, status.modality) }}</span>
+      <span class="mono" style="font-size:0.9rem; color:var(--text-mute);">
+        {{ status.verified_feedback_count_since_last_trigger }} / {{ status.threshold }}
+        {% if status.ready %}<span class="ready-pill">READY</span>{% endif %}
+      </span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill {{ 'ready' if status.ready else '' }}" style="width: {{ pct_clamped }}%;"></div>
+    </div>
+
+    {% if status.last_retraining_event %}
+      <p class="input-detail mono" style="margin-top:10px;">
+        last triggered {{ status.last_retraining_event.triggered_at }} ({{ status.last_retraining_event.verified_feedback_count }} items)
+      </p>
+    {% endif %}
+
+    {% if status.ready %}
+      <p style="font-size:0.88rem; margin:14px 0 6px;">This modality has enough verified feedback. Run this from a terminal to start retraining (takes 20-30 minutes on Kaggle — not something this page can wait through):</p>
+      <pre class="command-block">python feedback/kaggle_retrain_automation.py --modality {{ status.modality }}</pre>
+      <p style="font-size:0.8rem; color:var(--text-mute); margin:6px 0 0;">Then review the new metrics against what's deployed before installing: <span class="mono">python feedback/review_and_install_retrained_model.py --modality {{ status.modality }}</span></p>
+    {% endif %}
+  </div>
+{% endfor %}
+{% endblock %}

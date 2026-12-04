@@ -1,0 +1,64 @@
+{
+  "conv1d_mfcc": {
+    "overall": {
+      "first_window": 98.66666666666667,
+      "max_window": 100.0,
+      "mean_window": 100.0
+    },
+    "by_tool": {
+      "ElevenLabs": {
+        "n": 84,
+        "first_window": 97.61904761904762,
+        "max_window": 100.0
+      },
+      "Respeecher": {
+        "n": 66,
+        "first_window": 100.0,
+        "max_window": 100.0
+      }
+    },
+    "by_type": {
+      "TTS": {
+        "n": 27,
+        "first_window": 100.0,
+        "max_window": 100.0
+      },
+      "V2V": {
+        "n": 123,
+        "first_window": 98.3739837398374,
+        "max_window": 100.0
+      }
+    }
+  },
+  "wav2vec2": {
+    "overall": {
+      "first_window": 98.66666666666667,
+      "max_window": 100.0,
+      "mean_window": 99.33333333333333
+    },
+    "by_tool": {
+      "ElevenLabs": {
+        "n": 84,
+        "first_window": 97.61904761904762,
+        "max_window": 100.0
+      },
+      "Respeecher": {
+        "n": 66,
+        "first_window": 100.0,
+        "max_window": 100.0
+      }
+    },
+    "by_type": {
+      "TTS": {
+        "n": 27,
+        "first_window": 96.29629629629629,
+        "max_window": 100.0
+      },
+      "V2V": {
+        "n": 123,
+        "first_window": 99.1869918699187,
+        "max_window": 100.0
+      }
+    }
+  }
+}

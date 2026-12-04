@@ -1,0 +1,43 @@
+{
+  "accuracy": 0.989069171648164,
+  "precision": 0.9868613138686131,
+  "recall": 0.9923340401239602,
+  "f1_score": 0.9895901106050748,
+  "roc_auc": 0.999232974248768,
+  "classification_report": {
+    "0": {
+      "precision": 0.9915238954012624,
+      "recall": 0.9854812690446316,
+      "f1-score": 0.9884933477166487,
+      "support": 5579.0
+    },
+    "1": {
+      "precision": 0.9868613138686131,
+      "recall": 0.9923340401239602,
+      "f1-score": 0.9895901106050748,
+      "support": 6131.0
+    },
+    "accuracy": 0.989069171648164,
+    "macro avg": {
+      "precision": 0.9891926046349377,
+      "recall": 0.9889076545842959,
+      "f1-score": 0.9890417291608617,
+      "support": 11710.0
+    },
+    "weighted avg": {
+      "precision": 0.9890827094596165,
+      "recall": 0.989069171648164,
+      "f1-score": 0.9890675794219382,
+      "support": 11710.0
+    }
+  },
+  "inference_time_seconds_total": 139.84088563919067,
+  "inference_time_ms_per_sample": 11.9420056053963,
+  "test_set_size": 11710,
+  "class_names": [
+    "Legitimate",
+    "Phishing"
+  ],
+  "training_time_seconds": 8641.914690256119,
+  "epochs_run": 5
+}

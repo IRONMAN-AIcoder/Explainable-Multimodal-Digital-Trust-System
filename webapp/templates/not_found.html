@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Not found — EMDTS{% endblock %}
+{% block content %}
+<h1>Case not found</h1>
+<p class="lede">There's no case #{{ case_id }} on record.</p>
+<a class="btn" href="{{ url_for('home') }}">Back home</a>
+{% endblock %}
