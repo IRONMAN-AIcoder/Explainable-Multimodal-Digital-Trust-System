@@ -75,32 +75,32 @@ POLL_TIMEOUT_SECONDS = 6 * 60 * 60  # 6 hours
 # re-upload's Cell 1 listing).
 MODALITY_CONFIG = {
     "document": {
-        "dataset_slug": "mohdnabilhussain/document-module",
-        "kernel_slug": "mohdnabilhussain/document-moule2",
+        "dataset_slug": "<>/document-module",
+        "kernel_slug": "<>/document-moule2",
         "artifact_zip": "document_trained_artifacts.zip",
         "codebase_subpath": os.path.join("EMDTS", "EMDTS"),
         "data_subpath": os.path.join("documents_for_kaggle_5000", "documents_for_kaggle_5000"),
         "merge_kind": "document",
     },
     "voice": {
-        "dataset_slug": "mohdnabilhussain/voice-module",
-        "kernel_slug": "mohdnabilhussain/voice-training",
+        "dataset_slug": "<>/voice-module",
+        "kernel_slug": "<>/voice-training",
         "artifact_zip": "voice_trained_artifacts.zip",
         "codebase_subpath": os.path.join("EMDTS", "EMDTS"),
         "data_subpath": os.path.join("voice_dataset", "voice_dataset"),
         "merge_kind": "voice",
     },
     "email": {
-        "dataset_slug": "mohdnabilhussain/emdts-email",
-        "kernel_slug": "mohdnabilhussain/email-training",
+        "dataset_slug": "<>/emdts-email",
+        "kernel_slug": "<>/email-training",
         "artifact_zip": "email_trained_artifacts.zip",
         "codebase_subpath": os.path.join("EMDTS", "EMDTS"),
         "data_subpath": os.path.join("email_dataset", "email"),
         "merge_kind": "email",
     },
     "website": {
-        "dataset_slug": "mohdnabilhussain/website-dataset",
-        "kernel_slug": "mohdnabilhussain/website-training",
+        "dataset_slug": "<>/website-dataset",
+        "kernel_slug": "<>/website-training",
         "artifact_zip": "website_trained_artifacts.zip",
         "codebase_subpath": os.path.join("EMDTS", "EMDTS"),
         # Confirmed triple-nested and capitalized from your actual re-upload's
